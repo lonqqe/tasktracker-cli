@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Купить продукты",
+    "priority": 1,
+    "status": "done",
+    "deadline": "2026-12-23"
+  },
+  {
+    "id": 2,
+    "title": "Написать лабораторную",
+    "priority": 3,
+    "status": "open",
+    "deadline": "2026-12-25"
+  },
+  {
+    "id": 3,
+    "title": "Подготовиться к зачёту",
+    "priority": 5,
+    "status": "open",
+    "deadline": "2026-12-28"
+  },
+  {
+    "id": 4,
+    "title": "Убраться дома",
+    "priority": 2,
+    "status": "open",
+    "deadline": "2026-12-24"
+  }
+]

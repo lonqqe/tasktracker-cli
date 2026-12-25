@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-tracker-cli"
+version = "1.0.0"
+description = "CLI utility for filtering and analyzing JSON task lists"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Student"}]
+dependencies = []
+
+[project.scripts]
+task-tracker = "tasktracker_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["tasktracker_cli"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
