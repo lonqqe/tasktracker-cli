@@ -70,6 +70,7 @@
  │   ├── test_factories.py
  │   ├── test_decorators.py
  │   ├── test_analyzers.py
+ │   ├── test_cli.py
  │   └── test_pipeline.py
  └── examples/
      └── demo_usage.sh
