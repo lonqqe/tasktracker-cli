@@ -6,13 +6,28 @@ Closure_2 — Task Tracker. Входные данные: JSON-массив об�
 
 ## Проверка тестов
 
-Команда:
+Команда запуска:
 
 ```bash
-python -m unittest discover tests -v
+python3 -m unittest discover tests -v
 ```
 
-Результат: **12 тестов пройдены успешно** (`OK`). Проверены четыре части ЛР № 8: фабрики, декораторы, анализатор и конвейер.
+Результат: успешно пройдены все 18 тестов (`OK`).
+
+Проверены следующие компоненты:
+
+- фабрики фильтров;
+- декораторы;
+- анализатор TaskBoard;
+- конвейер TaskPipeline;
+- проверка аргументов командной строки.
+
+Дополнительно проверены:
+- принятие положительных значений параметра `--due-within-days`;
+- принятие нулевого значения;
+- отклонение отрицательных значений;
+- отклонение текстовых значений;
+- завершение разбора аргументов с кодом 2 при отрицательном значении параметра.
 
 ## Проверка CLI
 
@@ -27,6 +42,7 @@ python -m unittest discover tests -v
 | Пустой файл | пустой JSON-файл | 0 | 0 |
 | Некорректный JSON | файл с `{ broken json` | 3 | 3 |
 | Ошибка записи | родитель выходного пути является обычным файлом | 2 | 2 |
+| Отрицательный срок | `--due-within-days -1` | 2 | 2 |
 
 ## Пример журнала
 
@@ -43,27 +59,40 @@ python -m unittest discover tests -v
 
 ## Git и публикация
 
-Локальная история оформлена отдельными Conventional Commits и двумя feature-ветками, обе слиты в `main`. Проверочный вывод `git log --graph --oneline --all` после финального коммита приведён ниже:
+Локальная история проекта оформлена отдельными Conventional Commits. Созданы две функциональные ветки: `feature/analyzers` и `feature/cli`. Обе ветки успешно слиты в `main`.
+
+Итоговая история коммитов:
 
 ```text
-* ae6dbab style: format modules and record validation results
-* 2eef2ae docs: document task tracker CLI and validation
-*   dce4e82 merge: integrate CLI and sample data
+* 9079a3c (HEAD -> main, origin/main) docs: describe CLI argument validation
+*   cb320b5 merge: add CLI argument validation
 |\
-| * c94e007 feat: add sample task data and usage demo
-| * dd2ef89 feat: add argparse command line interface
+| * fb72a20 (feature/cli) feat(cli): validate date filter arguments
 |/
-*   e3e65f9 merge: integrate modular task tracker package
+*   ed0e90a merge: add analyzer improvements
 |\
-| * 604d9ee test: add smoke tests for task tracker components
-| * 4ce34d6 refactor: split LR8 logic into task tracker modules
+| * 56a6e4e (feature/analyzers) feat(analyzers): изолировать ввод данных для доски задач
 |/
-* aac60aa chore: initialize project metadata
+* 932d19d Initial commit: Task Tracker CLI
 ```
 
-Репозиторий GitHub: https://github.com/lonqqe/tasktracker-cli. Команда клонирования и инструкция для отправки последующих изменений приведены в README.md.
+Репозиторий GitHub: https://github.com/lonqqe/tasktracker-cli
+
+Команда клонирования:
+
+```bash
+git clone https://github.com/lonqqe/tasktracker-cli.git
+cd tasktracker-cli
+```
+
+Отправка последующих изменений:
+
+```bash
+git push origin main
+```
 
 ## Автор
 
 ФИО: Васильев Константин
+
 Группа: ИТ-3
