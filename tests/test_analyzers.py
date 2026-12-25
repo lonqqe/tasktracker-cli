@@ -32,5 +32,11 @@ class TestTaskBoard(unittest.TestCase):
         self.assertIn("TaskBoard", str(board))
 
 
+
+    def test_initial_list_is_copied(self):
+        board = TaskBoard(self.tasks)
+        self.tasks.append({"id": 3, "status": "open"})
+        self.assertEqual(len(board), 2)
+
 if __name__ == "__main__":
     unittest.main()
