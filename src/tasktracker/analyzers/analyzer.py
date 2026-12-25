@@ -14,7 +14,7 @@ class TaskBoard:
 
     def __init__(self, initial_tasks: list[Task]) -> None:
         """Создаёт доску с начальным списком задач."""
-        self._tasks = initial_tasks
+        self._tasks = list(initial_tasks)
         self._history: list[str] = []
 
     def __call__(self, filter_func: TaskFilter) -> TaskBoard:
