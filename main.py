@@ -25,6 +25,22 @@ from tasktracker.pipeline import TaskPipeline
 from tasktracker import __version__
 
 
+def non_negative_int(value: str) -> int:
+    """Проверяет, что аргумент является неотрицательным целым числом."""
+    try:
+        number = int(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(
+            "значение должно быть целым числом"
+        ) from error
+
+    if number < 0:
+        raise argparse.ArgumentTypeError(
+            "значение не может быть отрицательным"
+        )
+    return number
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Разбирает аргументы командной строки."""
     parser = argparse.ArgumentParser(
@@ -58,7 +74,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Оставить задачи с указанным статусом, например open",
     )
     parser.add_argument(
-        "--due-within-days", type=int, default=None,
+        "--due-within-days", type=non_negative_int, default=None,
         help="Оставить задачи со сроком в ближайшие N дней",
     )
     return parser.parse_args(argv)
