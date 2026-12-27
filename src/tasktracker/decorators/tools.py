@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import functools
+import logging
 from collections.abc import Callable
 from typing import Any, TypeVar, cast
 
@@ -10,15 +11,13 @@ F = TypeVar("F", bound=Callable[..., Any])
 
 
 def log_calls(func: F) -> F:
-    """Печатает имя функции, аргументы и результат её вызова."""
+    """Записывает имя функции, аргументы и результат в DEBUG-лог."""
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
-        print(
-            f"[LOG] Вызов '{func.__name__}' с аргументами: "
-            f"args={args}, kwargs={kwargs}"
-        )
+        logger = logging.getLogger("tasktracker")
+        logger.debug("Вызов '%s': args=%s, kwargs=%s", func.__name__, args, kwargs)
         result = func(*args, **kwargs)
-        print(f"[LOG] Результат: {result}")
+        logger.debug("Результат '%s': %s", func.__name__, result)
         return result
     return cast(F, wrapper)
 
@@ -47,7 +46,10 @@ def retry(times: int = 3) -> Callable[[F], F]:
                     return func(*args, **kwargs)
                 except Exception as error:
                     last_exception = error
-                    print(f"[RETRY] Попытка {attempt + 1} не удалась: {error}")
+                    logging.getLogger("tasktracker").warning(
+                        "Попытка %s/%s функции %s не удалась: %s",
+                        attempt + 1, times, func.__name__, error,
+                    )
             if last_exception is not None:
                 raise last_exception
             raise RuntimeError("Не удалось выполнить функцию")
