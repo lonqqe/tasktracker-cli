@@ -10,3 +10,10 @@ venv/
 htmlcov/
 data/output.*
 data/app.log
+
+# Logs and profiling artifacts
+*.prof
+*.out
+reports/*.prof
+reports/*.out
+data/profile-output.json

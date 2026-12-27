@@ -1,0 +1,44 @@
+MODE: process
+         8510 function calls (8357 primitive calls) in 0.036 seconds
+
+   Ordered by: cumulative time
+   List reduced from 472 to 5 due to restriction <5>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.036    0.036 /mnt/d/task-tracker-cli/main.py:335(main)
+        1    0.000    0.000    0.021    0.021 /mnt/d/task-tracker-cli/main.py:49(parse_args)
+        1    0.000    0.000    0.021    0.021 /usr/lib/python3.14/argparse.py:1877(__init__)
+     14/2    0.000    0.000    0.020    0.010 <frozen importlib._bootstrap>:1360(_find_and_load)
+     14/2    0.000    0.000    0.019    0.010 <frozen importlib._bootstrap>:1308(_find_and_load_unlocked)
+
+
+
+MODE: analyze
+         2507 function calls (2503 primitive calls) in 0.015 seconds
+
+   Ordered by: cumulative time
+   List reduced from 256 to 5 due to restriction <5>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.015    0.015 /mnt/d/task-tracker-cli/main.py:335(main)
+       13    0.000    0.000    0.007    0.001 /usr/lib/python3.14/logging/__init__.py:1641(_log)
+       13    0.000    0.000    0.007    0.001 /usr/lib/python3.14/logging/__init__.py:1667(handle)
+       13    0.000    0.000    0.006    0.000 /usr/lib/python3.14/logging/__init__.py:1721(callHandlers)
+       22    0.000    0.000    0.006    0.000 /usr/lib/python3.14/logging/__init__.py:1011(handle)
+
+
+
+MODE: stats
+         2344 function calls in 0.013 seconds
+
+   Ordered by: cumulative time
+   List reduced from 249 to 5 due to restriction <5>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.013    0.013 /mnt/d/task-tracker-cli/main.py:335(main)
+       11    0.000    0.000    0.006    0.001 /mnt/d/task-tracker-cli/main.py:88(write_log)
+       11    0.000    0.000    0.006    0.001 /usr/lib/python3.14/logging/__init__.py:1641(_log)
+       11    0.000    0.000    0.005    0.000 /usr/lib/python3.14/logging/__init__.py:1667(handle)
+       11    0.000    0.000    0.005    0.000 /usr/lib/python3.14/logging/__init__.py:1721(callHandlers)
+
+

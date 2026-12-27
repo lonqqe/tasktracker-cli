@@ -188,3 +188,33 @@ git push origin main
 
 - Автор: Васильев Константин
 - Группа: ИТ-3
+
+
+## 12. Логирование
+
+Логирование настроено модулем `logging` в `src/tasktracker/logger.py`. Сообщения записываются одновременно в консоль и `data/app.log`; файл открывается в режиме дозаписи (`a`). Формат: `[YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение`. В файл попадают уровни DEBUG и выше. Без `-v` консоль показывает INFO, WARNING и ERROR; с `-v` также показываются DEBUG-сообщения. Декоратор `log_calls` и каждый шаг `TaskPipeline` используют DEBUG.
+
+```bash
+python main.py -i data/input.json --mode process --min-priority 2 --status open
+python main.py -i data/input.json --mode process --min-priority 2 --status open -v
+```
+
+## 13. Отладка
+
+Для отладки в VS Code или PyCharm установите breakpoint слева от номера строки и запустите файл через Debug (VS Code: F5; PyCharm: Shift+F9). Используйте Step Over/Step Into и окно Variables, чтобы просматривать значения переменных. Не используйте `print()` для поиска ошибок. Исходный и исправленный варианты упражнения Closure_2 находятся в `debugging/`. Таблица семи найденных дефектов, их проявлений и исправлений приведена в [REPORT_DEBUGGING.md](REPORT_DEBUGGING.md).
+
+## 14. Профилирование
+
+Профилирование выполняется на исправленном проекте. Команда cProfile: 
+
+```bash
+python -m cProfile -s cumulative main.py -i data/input.json --mode process --min-priority 2 --status open
+```
+
+Для сравнения режимов и измерения фильтров через `timeit` используйте: 
+
+```bash
+python tools/profile_project.py
+```
+
+Результаты Top-5, сравнение `process`/`analyze`/`stats` и рекомендации находятся в [REPORT_PROFILING.md](REPORT_PROFILING.md); исходные выводы — в `reports/`.
