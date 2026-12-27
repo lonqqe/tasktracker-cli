@@ -1,17 +1,19 @@
 # Task Tracker CLI
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 Консольная утилита для загрузки, фильтрации, анализа и получения статистики по задачам из JSON-файла. Проект выполнен на основе лабораторной работы № 8, вариант **Closure_2**.
 
 ## 1. Вариант и предметная область
 
-Вариант ЛР № 8: **Closure_2**. Предметная область — задачи (Task Tracker). Каждая задача представлена словарём с полями `id`, `title`, `priority`, `status` и `deadline`.
+Вариант ЛР № 8: **Closure_2**. Предметная область — задачи (Task Tracker).
+
+Каждая задача представлена словарём с полями `id`, `title`, `priority`, `status` и `deadline`.
 
 ## 2. Формат входных данных
 
-Используется JSON (`list[dict]`), потому что каждая задача содержит несколько именованных полей, которые удобнее хранить в структурированном формате.
+Используется JSON (`list[dict]`), поскольку каждая задача содержит несколько именованных полей, которые удобно хранить в структурированном формате.
 
 Пример `data/input.json`:
 
@@ -22,70 +24,106 @@
     "title": "Купить продукты",
     "priority": 1,
     "status": "done",
-    "deadline": "2026-12-23"
+    "deadline": "2027-01-15"
   },
   {
     "id": 2,
     "title": "Написать лабораторную",
     "priority": 3,
     "status": "open",
-    "deadline": "2026-12-25"
+    "deadline": "2027-01-20"
   }
 ]
 ```
 
-Обязательные поля задачи: `id`, `title`, `priority`, `status`, `deadline`. Приоритет должен быть числом, статус — строкой, срок — датой в формате `YYYY-MM-DD`.
+Обязательные поля задачи: `id`, `title`, `priority`, `status`, `deadline`.
+
+Приоритет должен быть числом, статус — строкой, срок — датой в формате `YYYY-MM-DD`.
 
 ## 3. Структура проекта
 
 ```text
- task-tracker-cli/
- ├── README.md
- ├── REPORT.md
- ├── LICENSE
- ├── requirements.txt
- ├── pyproject.toml
- ├── .gitignore
- ├── main.py
- ├── data/
- │   └── input.json
- ├── src/
- │   ├── tasktracker_cli.py
- │   └── tasktracker/
- │       ├── __init__.py
- │       ├── factories/
- │       │   ├── __init__.py
- │       │   └── transformers.py
- │       ├── decorators/
- │       │   ├── __init__.py
- │       │   └── tools.py
- │       ├── analyzers/
- │       │   ├── __init__.py
- │       │   └── analyzer.py
- │       └── pipeline/
- │           ├── __init__.py
- │           └── processor.py
- ├── tests/
- │   ├── __init__.py
- │   ├── test_factories.py
- │   ├── test_decorators.py
- │   ├── test_analyzers.py
- │   ├── test_cli.py
- │   └── test_pipeline.py
- └── examples/
-     └── demo_usage.sh
+task-tracker-cli/
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── pyproject.toml
+├── .gitignore
+├── .coveragerc
+├── main.py
+├── REPORT.md
+├── REPORT_COVERAGE.md
+├── REPORT_DEBUGGING.md
+├── REPORT_PROFILING.md
+├── data/
+│   ├── input.json
+│   ├── output.json
+│   ├── profile-output.json
+│   └── app.log
+├── debugging/
+│   ├── buggy_closure_2.py
+│   └── fixed_closure_2.py
+├── examples/
+│   └── demo_usage.sh
+├── reports/
+│   ├── cprofile_results.txt
+│   └── timeit_results.txt
+├── tools/
+│   └── profile_project.py
+├── src/
+│   ├── tasktracker_cli.py
+│   └── tasktracker/
+│       ├── __init__.py
+│       ├── logger.py
+│       ├── factories/
+│       │   ├── __init__.py
+│       │   └── transformers.py
+│       ├── decorators/
+│       │   ├── __init__.py
+│       │   └── tools.py
+│       ├── analyzers/
+│       │   ├── __init__.py
+│       │   └── analyzer.py
+│       └── pipeline/
+│           ├── __init__.py
+│           └── processor.py
+└── tests/
+    ├── __init__.py
+    ├── conftest.py
+    ├── test_factories.py
+    ├── test_decorators.py
+    ├── test_analyzers.py
+    ├── test_pipeline.py
+    ├── test_edge_cases.py
+    ├── test_cli.py
+    ├── test_logger.py
+    └── test_debugging_script.py
 ```
+
+Виртуальное окружение `.venv`, кэш Python и временные файлы покрытия в репозиторий не включаются.
 
 ## 4. Требования и установка
 
+Для работы проекта необходим:
+
 - Python 3.10 или новее.
-- Внешние зависимости отсутствуют.
+- Для основного приложения используются средства стандартной библиотеки Python.
+- `pytest` — для запуска автоматических тестов.
+- `coverage` — для измерения покрытия кода тестами.
+
+Установка зависимостей:
+
+```bash
+pip install -r requirements.txt
+```
+
+Проверка версии Python:
 
 ```bash
 python --version
 ```
 
-Для запуска из корня проекта используется `main.py`. Пакет расположен в `src/tasktracker`; точка входа добавляет каталог `src` в `sys.path`, поэтому отдельная установка не требуется.
+Для запуска из корня проекта используется `main.py`. Пакет расположен в `src/tasktracker`; точка входа добавляет каталог `src` в `sys.path`, поэтому отдельная установка пакета не требуется.
 
 ## 5. Примеры запуска
 
@@ -114,7 +152,7 @@ python main.py -i data/input.json --mode stats
 ## 6. Аргументы CLI
 
 | Аргумент | Тип | По умолчанию | Описание |
-|---|---|---:|---|
+|---|---|---|---|
 | `-i`, `--input` | `str` | обязателен | Путь к входному JSON |
 | `-o`, `--output` | `str` | `data/output.json` | Путь к выходному JSON (режим `process`) |
 | `-m`, `--mode` | выбор | `process` | `process`, `analyze` или `stats` |
@@ -123,28 +161,23 @@ python main.py -i data/input.json --mode stats
 | `--status` | `str` | не задан | Оставить задачи с указанным статусом |
 | `--due-within-days` | `int` | не задан | Оставить задачи со сроком от сегодня до указанного числа дней |
 
-Режимы:
+Режимы работы:
+
 - `process` — применяет заданные фильтры через `TaskPipeline` и сохраняет JSON-результат.
 - `analyze` — применяет фильтры через `TaskBoard`, показывает число оставшихся задач и историю операций.
 - `stats` — показывает общее число задач, распределение по статусам, диапазон приоритетов и число просроченных задач.
+
 ### Проверка аргументов командной строки
 
 Для параметра `--due-within-days` предусмотрена проверка входных данных.
 
-Параметр принимает только целые неотрицательные числа. Это позволяет избежать ошибок при обработке задач и некорректных значений фильтрации.
+Параметр принимает только целые неотрицательные числа. Если пользователь укажет отрицательное число или текст вместо числа, программа выведет сообщение об ошибке и завершит выполнение с кодом 2.
 
-Пример правильного использования:
-
-```bash
-python main.py -i data/input.json --mode process --due-within-days 7
-```
-
-Если пользователь укажет отрицательное число или текст вместо числа, программа выведет сообщение об ошибке и завершит выполнение с кодом 2.
-
-Таким образом, проверка выполняется непосредственно на этапе разбора аргументов командной строки.
 ## 7. Тестирование (ЛР №12)
 
-Установите инструменты тестирования:
+Для тестирования используется `pytest`.
+
+Установка инструментов:
 
 ```bash
 pip install -r requirements.txt
@@ -156,25 +189,67 @@ pip install -r requirements.txt
 pytest tests/ -v
 ```
 
-В проекте используются фикстуры `pytest.fixture`, параметризация `pytest.mark.parametrize`,
-проверка исключений `pytest.raises`, а также встроенные фикстуры `caplog`.
-Набор включает тесты фабрик, декораторов, `TaskBoard`, `TaskPipeline`, CLI,
-логирования и граничных случаев.
+Запуск отдельных групп тестов:
+
+```bash
+pytest tests/test_factories.py -v
+pytest tests/test_decorators.py -v
+pytest tests/test_analyzers.py -v
+pytest tests/test_pipeline.py -v
+pytest tests/test_edge_cases.py -v
+```
+
+В проекте используются:
+
+- фикстуры `pytest.fixture` для подготовки тестовых данных;
+- параметризация `pytest.mark.parametrize` для проверки разных наборов входных данных;
+- `pytest.raises` для проверки ожидаемых исключений;
+- встроенные фикстуры pytest, в том числе `caplog`, для проверки логирования.
+
+Набор тестов проверяет фабрики преобразователей, декораторы, класс-анализатор `TaskBoard`, конвейер `TaskPipeline`, CLI, логирование и граничные случаи.
+
+**Результат последнего запуска: 46 тестов пройдены успешно.**
 
 ## 8. Покрытие кода
 
-Запуск измерения и просмотр отчёта:
+Для измерения покрытия используется библиотека `coverage`.
+
+Запуск тестов с измерением покрытия:
 
 ```bash
 coverage run -m pytest tests/ -v
+```
+
+Просмотр текстового отчёта:
+
+```bash
 coverage report
+```
+
+Создание HTML-отчёта:
+
+```bash
 coverage html
 ```
 
-HTML-отчёт создаётся в `htmlcov/index.html`. Конфигурация `.coveragerc` ограничивает
-измерение прикладным пакетом `src/tasktracker`, чтобы отдельно оценивать покрытие
-исходного кода, а не тестов и вспомогательных скриптов. Подробный результат и анализ
-приведены в [REPORT_COVERAGE.md](REPORT_COVERAGE.md).
+HTML-отчёт создаётся в каталоге `htmlcov/`. Для просмотра откройте файл `htmlcov/index.html` в браузере.
+
+Конфигурация `.coveragerc` ограничивает измерение прикладным пакетом `src/tasktracker`, чтобы оценивать покрытие исходного кода приложения.
+
+### Фактический результат
+
+**Покрытие кода — 98%.**
+
+Это превышает минимальное требование лабораторной работы — 70%.
+
+По результатам последней проверки:
+
+- Всего выполнено 46 тестов.
+- Все 46 тестов завершились успешно.
+- Общее покрытие исходного кода — 98%.
+- Требование по покрытию лабораторной работы выполнено.
+
+Подробный вывод `coverage report` и анализ покрытия отдельных модулей приведены в [REPORT_COVERAGE.md](REPORT_COVERAGE.md).
 
 ## 9. Файловые ошибки и коды возврата
 
@@ -185,7 +260,11 @@ HTML-отчёт создаётся в `htmlcov/index.html`. Конфигурац
 | Нет прав на запись | `2` |
 | Некорректный JSON или структура данных | `3` |
 
-Журнал дописывается в `data/app.log` в формате `[YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение`.
+Журнал дописывается в `data/app.log` в формате:
+
+```text
+[YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение
+```
 
 ## 10. Отчёт о проверке
 
@@ -193,9 +272,11 @@ HTML-отчёт создаётся в `htmlcov/index.html`. Конфигурац
 
 ## 11. Git и публикация
 
-История проекта содержит коммиты Conventional Commits и две feature-ветки, слитые в `main`.
+Изменения проекта сохраняются в Git с использованием осмысленных коммитов в формате Conventional Commits.
 
-**Репозиторий GitHub:** https://github.com/lonqqe/tasktracker-cli
+Репозиторий GitHub:
+
+https://github.com/lonqqe/tasktracker-cli
 
 Клонирование:
 
@@ -209,34 +290,57 @@ cd tasktracker-cli
 ```bash
 git push origin main
 ```
+
 ## 12. Логирование
 
-Логирование настроено модулем `logging` в `src/tasktracker/logger.py`. Сообщения записываются одновременно в консоль и `data/app.log`; файл открывается в режиме дозаписи (`a`). Формат: `[YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение`. В файл попадают уровни DEBUG и выше. Без `-v` консоль показывает INFO, WARNING и ERROR; с `-v` также показываются DEBUG-сообщения. Декоратор `log_calls` и каждый шаг `TaskPipeline` используют DEBUG.
+Логирование настроено с использованием стандартного модуля `logging` в `src/tasktracker/logger.py`.
+
+Сообщения записываются одновременно в консоль и `data/app.log`. Файл открывается в режиме дозаписи (`a`).
+
+В файл записываются сообщения уровня DEBUG и выше. Без параметра `-v` консоль показывает INFO, WARNING и ERROR; с `-v` также отображаются DEBUG-сообщения.
+
+Декоратор `log_calls` и шаги `TaskPipeline` используют DEBUG для регистрации выполнения операций.
+
+Примеры запуска:
 
 ```bash
+# Обычный режим
 python main.py -i data/input.json --mode process --min-priority 2 --status open
+
+# Подробный режим
 python main.py -i data/input.json --mode process --min-priority 2 --status open -v
 ```
 
 ## 13. Отладка
 
-Для отладки в VS Code или PyCharm установите breakpoint слева от номера строки и запустите файл через Debug (VS Code: F5; PyCharm: Shift+F9). Используйте Step Over/Step Into и окно Variables, чтобы просматривать значения переменных. Не используйте `print()` для поиска ошибок. Исходный и исправленный варианты упражнения Closure_2 находятся в `debugging/`. Таблица семи найденных дефектов, их проявлений и исправлений приведена в [REPORT_DEBUGGING.md](REPORT_DEBUGGING.md).
+Для отладки в VS Code или PyCharm установите breakpoint слева от номера строки и запустите файл через Debug.
+
+- VS Code: F5.
+- PyCharm: Shift+F9.
+
+Используйте Step Over, Step Into и окно Variables, чтобы просматривать значения переменных.
+
+Исходный и исправленный варианты упражнения Closure_2 находятся в каталоге `debugging/`.
+
+Таблица найденных дефектов, их проявлений и исправлений приведена в [REPORT_DEBUGGING.md](REPORT_DEBUGGING.md).
 
 ## 14. Профилирование
 
-Профилирование выполняется на исправленном проекте. Команда cProfile: 
+Профилирование выполняется на исправленном проекте.
+
+Запуск cProfile:
 
 ```bash
 python -m cProfile -s cumulative main.py -i data/input.json --mode process --min-priority 2 --status open
 ```
 
-Для сравнения режимов и измерения фильтров через `timeit` используйте: 
+Для сравнения режимов и измерения производительности фильтров через `timeit` используйте:
 
 ```bash
 python tools/profile_project.py
 ```
 
-Результаты Top-5, сравнение `process`/`analyze`/`stats` и рекомендации находятся в [REPORT_PROFILING.md](REPORT_PROFILING.md); исходные выводы — в `reports/`.
+Результаты Top-5, сравнение режимов `process`, `analyze`, `stats` и рекомендации находятся в [REPORT_PROFILING.md](REPORT_PROFILING.md). Исходные результаты измерений находятся в каталоге `reports/`.
 
 ## 15. Автор и группа
 
