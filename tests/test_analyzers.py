@@ -1,42 +1,40 @@
-"""Тесты класса-анализатора."""
-
-import sys
-from pathlib import Path
-_SRC = Path(__file__).resolve().parents[1] / "src"
-if str(_SRC) not in sys.path:
-    sys.path.insert(0, str(_SRC))
-
-
-import unittest
-
+"""Тесты класса TaskBoard."""
 from tasktracker.analyzers import TaskBoard
-from tasktracker.factories import create_status_filter
+from tasktracker.factories import create_status_filter, create_priority_filter
 
 
-class TestTaskBoard(unittest.TestCase):
-    def setUp(self):
-        self.tasks = [
-            {"id": 1, "status": "open"},
-            {"id": 2, "status": "done"},
-        ]
-
-    def test_filter_and_length(self):
-        board = TaskBoard(self.tasks)
-        board(create_status_filter("open"))
-        self.assertEqual(len(board), 1)
-
-    def test_history_and_string(self):
-        board = TaskBoard(self.tasks)
-        board(create_status_filter("open"))
-        self.assertEqual(board.history(), ["status_filter"])
-        self.assertIn("TaskBoard", str(board))
+def test_len_returns_current_task_count(sample_tasks):
+    assert len(TaskBoard(sample_tasks)) == 4
 
 
+def test_call_applies_filter_and_updates_history(sample_tasks):
+    board = TaskBoard(sample_tasks)
+    returned = board(create_status_filter("open"))
+    assert returned is board
+    assert len(board) == 2
+    assert board.history() == ["status_filter"]
 
-    def test_initial_list_is_copied(self):
-        board = TaskBoard(self.tasks)
-        self.tasks.append({"id": 3, "status": "open"})
-        self.assertEqual(len(board), 2)
 
-if __name__ == "__main__":
-    unittest.main()
+def test_str_contains_readable_board_representation(sample_tasks):
+    representation = str(TaskBoard(sample_tasks))
+    assert representation.startswith("TaskBoard:")
+    assert "0x" not in representation
+
+
+def test_str_truncates_more_than_three_tasks(sample_tasks):
+    assert "и еще 1 задач" in str(TaskBoard(sample_tasks))
+
+
+def test_history_returns_copy(sample_tasks):
+    board = TaskBoard(sample_tasks)
+    board(create_status_filter("open"))
+    history = board.history()
+    history.append("external_change")
+    assert board.history() == ["status_filter"]
+
+
+def test_multiple_filters_accumulate_history(sample_tasks):
+    board = TaskBoard(sample_tasks)
+    board(create_status_filter("open"))(create_priority_filter(4))
+    assert board.history() == ["status_filter", "priority_filter"]
+    assert len(board) == 1

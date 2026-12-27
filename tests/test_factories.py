@@ -1,57 +1,39 @@
-"""Тесты фабрик фильтрации задач."""
-
-import sys
-from pathlib import Path
-_SRC = Path(__file__).resolve().parents[1] / "src"
-if str(_SRC) not in sys.path:
-    sys.path.insert(0, str(_SRC))
-
-
-import unittest
-from datetime import date, timedelta
-
+"""Тесты фабрик преобразователей на pytest."""
+import pytest
 from tasktracker.factories import (
-    create_deadline_filter,
-    create_pipeline,
-    create_priority_filter,
-    create_status_filter,
+    create_deadline_filter, create_pipeline, create_priority_filter, create_status_filter,
 )
 
 
-class TestFactories(unittest.TestCase):
-    def setUp(self):
-        self.tasks = [
-            {"id": 1, "priority": 1, "status": "done", "deadline": str(date.today())},
-            {
-                "id": 2, "priority": 3, "status": "open",
-                "deadline": str(date.today() + timedelta(days=2)),
-            },
-            {
-                "id": 3, "priority": 5, "status": "open",
-                "deadline": str(date.today() + timedelta(days=5)),
-            },
-        ]
-
-    def test_priority_filter(self):
-        result = create_priority_filter(3)(self.tasks)
-        self.assertEqual([task["id"] for task in result], [2, 3])
-
-    def test_status_filter(self):
-        result = create_status_filter("open")(self.tasks)
-        self.assertEqual([task["id"] for task in result], [2, 3])
-
-    def test_deadline_filter(self):
-        result = create_deadline_filter(2)(self.tasks)
-        self.assertEqual([task["id"] for task in result], [1, 2])
-
-    def test_empty_input(self):
-        self.assertEqual(create_priority_filter(1)([]), [])
-
-    def test_pipeline_factory(self):
-        filters = [create_status_filter("open"), create_priority_filter(4)]
-        pipeline = create_pipeline(filters)
-        self.assertEqual([task["id"] for task in pipeline(self.tasks)], [3])
+def test_priority_filter_keeps_tasks_at_or_above_threshold(sample_tasks):
+    assert [task["id"] for task in create_priority_filter(3)(sample_tasks)] == [2, 3, 4]
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_status_filter_selects_requested_status(sample_tasks):
+    assert [task["id"] for task in create_status_filter("open")(sample_tasks)] == [2, 3]
+
+
+def test_deadline_filter_includes_today_and_limit(sample_tasks):
+    assert [task["id"] for task in create_deadline_filter(2)(sample_tasks)] == [1, 2]
+
+
+def test_empty_input_returns_empty_list():
+    assert create_priority_filter(1)([]) == []
+    assert create_status_filter("open")([]) == []
+
+
+@pytest.mark.parametrize(("threshold", "expected"), [(0, 4), (3, 3), (8, 1), (10, 0)])
+def test_priority_filter_is_parametrized(sample_tasks, threshold, expected):
+    assert len(create_priority_filter(threshold)(sample_tasks)) == expected
+
+
+def test_factories_are_independent(sample_tasks):
+    high_priority = create_priority_filter(5)
+    open_status = create_status_filter("open")
+    assert [task["id"] for task in high_priority(sample_tasks)] == [3, 4]
+    assert [task["id"] for task in open_status(sample_tasks)] == [2, 3]
+
+
+def test_create_pipeline_applies_filters_in_order(sample_tasks):
+    pipeline = create_pipeline([create_status_filter("open"), create_priority_filter(4)])
+    assert [task["id"] for task in pipeline(sample_tasks)] == [3]

@@ -142,15 +142,41 @@ python main.py -i data/input.json --mode process --due-within-days 7
 Если пользователь укажет отрицательное число или текст вместо числа, программа выведет сообщение об ошибке и завершит выполнение с кодом 2.
 
 Таким образом, проверка выполняется непосредственно на этапе разбора аргументов командной строки.
-## 7. Тесты
+## 7. Тестирование (ЛР №12)
+
+Установите инструменты тестирования:
 
 ```bash
-python -m unittest discover tests -v
+pip install -r requirements.txt
 ```
 
-Тесты проверяют фабрики, декораторы, анализатор и конвейер.
+Запуск всех тестов:
 
-## 8. Файловые ошибки и коды возврата
+```bash
+pytest tests/ -v
+```
+
+В проекте используются фикстуры `pytest.fixture`, параметризация `pytest.mark.parametrize`,
+проверка исключений `pytest.raises`, а также встроенные фикстуры `caplog`.
+Набор включает тесты фабрик, декораторов, `TaskBoard`, `TaskPipeline`, CLI,
+логирования и граничных случаев.
+
+## 8. Покрытие кода
+
+Запуск измерения и просмотр отчёта:
+
+```bash
+coverage run -m pytest tests/ -v
+coverage report
+coverage html
+```
+
+HTML-отчёт создаётся в `htmlcov/index.html`. Конфигурация `.coveragerc` ограничивает
+измерение прикладным пакетом `src/tasktracker`, чтобы отдельно оценивать покрытие
+исходного кода, а не тестов и вспомогательных скриптов. Подробный результат и анализ
+приведены в [REPORT_COVERAGE.md](REPORT_COVERAGE.md).
+
+## 9. Файловые ошибки и коды возврата
 
 | Ситуация | Код |
 |---|---:|
@@ -161,11 +187,11 @@ python -m unittest discover tests -v
 
 Журнал дописывается в `data/app.log` в формате `[YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение`.
 
-## 9. Отчёт о проверке
+## 10. Отчёт о проверке
 
 Подробный отчёт с результатами тестов и проверкой ошибочных сценариев находится в [REPORT.md](REPORT.md).
 
-## 10. Git и публикация
+## 11. Git и публикация
 
 История проекта содержит коммиты Conventional Commits и две feature-ветки, слитые в `main`.
 
@@ -183,7 +209,7 @@ cd tasktracker-cli
 ```bash
 git push origin main
 ```
-## 11. Логирование
+## 12. Логирование
 
 Логирование настроено модулем `logging` в `src/tasktracker/logger.py`. Сообщения записываются одновременно в консоль и `data/app.log`; файл открывается в режиме дозаписи (`a`). Формат: `[YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение`. В файл попадают уровни DEBUG и выше. Без `-v` консоль показывает INFO, WARNING и ERROR; с `-v` также показываются DEBUG-сообщения. Декоратор `log_calls` и каждый шаг `TaskPipeline` используют DEBUG.
 
@@ -192,11 +218,11 @@ python main.py -i data/input.json --mode process --min-priority 2 --status open
 python main.py -i data/input.json --mode process --min-priority 2 --status open -v
 ```
 
-## 12. Отладка
+## 13. Отладка
 
 Для отладки в VS Code или PyCharm установите breakpoint слева от номера строки и запустите файл через Debug (VS Code: F5; PyCharm: Shift+F9). Используйте Step Over/Step Into и окно Variables, чтобы просматривать значения переменных. Не используйте `print()` для поиска ошибок. Исходный и исправленный варианты упражнения Closure_2 находятся в `debugging/`. Таблица семи найденных дефектов, их проявлений и исправлений приведена в [REPORT_DEBUGGING.md](REPORT_DEBUGGING.md).
 
-## 13. Профилирование
+## 14. Профилирование
 
 Профилирование выполняется на исправленном проекте. Команда cProfile: 
 
@@ -212,7 +238,7 @@ python tools/profile_project.py
 
 Результаты Top-5, сравнение `process`/`analyze`/`stats` и рекомендации находятся в [REPORT_PROFILING.md](REPORT_PROFILING.md); исходные выводы — в `reports/`.
 
-## 14. Автор и группа
+## 15. Автор и группа
 
 - Автор: Васильев Константин
 - Группа: ИТ-3
