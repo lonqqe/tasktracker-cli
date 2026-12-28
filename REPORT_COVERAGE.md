@@ -16,7 +16,7 @@
 pytest tests/ -v
 ```
 
-Результат проверки: **46 passed**.
+Результат проверки: **46 успешно**.
 
 ## Измерение покрытия
 
@@ -55,12 +55,3 @@ TOTAL                                          158      2     22      2    98%
 - `decorators/tools.py` — 96%. Не затронут резервный `RuntimeError` после цикла повторов: при `times >= 1` обычный путь завершится возвратом результата либо повторным выбросом последнего исключения.
 
 Остальные модули прикладного пакета покрыты на 100%.
-
-## Рекомендуемые осмысленные коммиты
-
-```text
-test: add pytest fixtures and parametrized factory tests
-test: cover decorators analyzer pipeline and edge cases
-docs: add pytest instructions and coverage report
-chore: add pytest and coverage dependencies
-```
